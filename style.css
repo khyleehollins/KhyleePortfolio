@@ -23,6 +23,7 @@
   --dark-accent: #EDB9B2;   /* pink accent on the dark band */
 
   /* ---- FONTS ---- */
+  --font-heading: "Times New Roman", Times, "Liberation Serif", serif;
   --font-head: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
 
@@ -102,11 +103,8 @@ nav a:hover { border-bottom-color: var(--accent); }
 .btn.primary:hover { background: var(--accent-text); border-color: var(--accent-text); }
 
 .hero-figure { position: relative; margin: 0; }
-.hero-figure::before {
-  content: ""; position: absolute; inset: 7% -5% -7% 7%; background: var(--accent); z-index: 0;
-}
 .hero-figure img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--ink); }
-.hero-figure figcaption { position: relative; z-index: 1; display: inline-block; background: var(--paper); padding: 8px 12px; font-family: var(--font-head); font-size: 0.82rem; color: var(--ink); margin-top: 18px; max-width: 44ch; }
+.hero-figure figcaption { padding: 8px 0 0; font-family: var(--font-head); font-size: 0.82rem; color: var(--ink); margin-top: 0; max-width: 44ch; }
 
 /* ----------------------------------------------------------- title blocks */
 .titleblock {
@@ -232,7 +230,7 @@ dialog button { position: absolute; top: -44px; right: 0; background: #fff; colo
 /* ------------------------------------------------------------- responsive */
 @media (max-width: 900px) {
   .hero .wrap, .sheet-head, .story, .story.flip, .people-layout, .about { grid-template-columns: 1fr; }
-  .hero-figure { margin-right: 5%; }
+  .hero-figure { margin-right: 0; }
   .people-intro { position: static; }
   .gallery { grid-template-columns: 1fr 1fr; }
   .gallery figure:last-child { grid-column: 1 / -1; }
@@ -399,3 +397,29 @@ figure.vid video { display: block; width: 100%; height: auto; background: #000; 
 }
 @media (max-width: 480px) { .vgrid { grid-template-columns: 1fr; } }
 .sub-body .figs.one { grid-template-columns: minmax(0, 640px); }
+
+
+/* ======================================================================
+   Headings use Times New Roman (set --font-heading at the top to change)
+   ====================================================================== */
+h1, h2, h3, h4,
+.acc-name, .sub > summary, .group-title, .brand {
+  font-family: var(--font-heading);
+  font-stretch: normal;
+}
+h1 { font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-weight: 700; }
+h4 { font-weight: 700; }
+.acc-name { font-size: clamp(1.3rem, 2.4vw, 1.6rem); }
+.acc.dark .acc-name { font-size: 1.35rem; }
+.sub > summary { font-size: 1.2rem; }
+.group-title { font-size: 1.15rem; }
+.brand { font-size: 1.1rem; }
+
+/* project logo (the Pitt NSBE logo goes here once the file is added) */
+.proj-logo { width: 170px; height: auto; margin: 0 0 18px; border-radius: 4px; }
+
+/* film photos: one tall portrait next to two landscape photos */
+.figs.film { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; margin-top: 8px; }
+@media (max-width: 760px) { .figs.film { grid-template-columns: 1fr 1fr; } .figs.film figure:first-child { grid-column: 1 / -1; max-width: 360px; } }
+@media (max-width: 480px) { .figs.film { grid-template-columns: 1fr; } }

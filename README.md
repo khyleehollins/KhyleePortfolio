@@ -65,7 +65,7 @@ Open `css/style.css`. At the very top is a block called `:root`. Change the hex 
 Want more maroon? Set `--accent-text` to a brighter maroon such as `#8C1D40`, or set `--accent` to a maroon and the contact band becomes maroon (change `.contact { color: ... }` to white if you do). To check readability, search "WebAIM contrast checker" and test your text color against its background. Aim for a ratio of 4.5 or higher.
 
 ### Change the fonts
-In `css/style.css`, change `--font-head` and `--font-body`. In `index.html`, near the top, the Google Fonts `<link>` line loads the fonts. If you pick new ones, get the new link from fonts.google.com.
+Headings (page titles, project names, and section titles) use **Times New Roman**. That is set by `--font-heading` at the top of `css/style.css`. To change it, replace the font names on that line. The small labels, buttons, and captions use Archivo and the body text uses Source Serif 4, both loaded from Google Fonts (the `<link>` near the top of `index.html`). Offline, your browser uses a fallback font and everything still works.
 
 ### Replace or add a photo
 1. Resize the photo to about 1400 pixels wide and under 500 KB. Free tool: squoosh.app.
@@ -86,6 +86,12 @@ In `index.html`, search for `ADD: microscope photos`. Just below it is a ready-m
 
 ### Add or replace a video
 Videos are short MP4 files in `assets/video/`, each with a matching poster picture (a `.jpg` with the same name) that shows before it plays. Find a `<figure class="vid">` block in `index.html`, copy it, and change the two file names. For fast loading, keep clips under about 20 seconds and 3 MB each. A free way to shrink one is HandBrake (use the "Fast 720p30" preset). GitHub's upload page accepts files up to 25 MB.
+
+### Add the Pitt NSBE logo
+Save the logo as `assets/img/pitt-nsbe-logo.png`. Then in `index.html`, search for `ADD THE PITT NSBE LOGO` and delete the `<!--` and `-->` lines around the `<img>` line below it. The logo then shows at the top of the Pitt NSBE Chapter Website project.
+
+### Add film photos
+Save your photos in `assets/img/` (for example `film-1.jpg`). In `index.html`, search for `ADD PHOTOS FROM SET` in the Film and Photography section. Copy the example block out of the comment, change the file name, the alt text (a short description for screen readers), and the caption, and delete the comment markers. Add one `<figure>` per photo.
 
 ### Add a screenshot of pittnsbe.org
 Take a screenshot of the site's home page, save it as `assets/img/pittnsbe-home.jpg` (about 1400 pixels wide), then in `index.html` search for `ADD A SCREENSHOT`. Move the `<figure>` block out of the comment by deleting the `<!--` and `-->` lines around it. Also, in the same section there is an `EDIT` comment: add a sentence or two about how you built the site.
