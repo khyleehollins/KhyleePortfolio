@@ -435,3 +435,6 @@ h1 .line { display: block; }
 
 /* hero portrait: keep the face in frame */
 .hero-figure img { object-position: 50% 30%; }
+
+/* long email addresses wrap instead of overflowing small cells */
+.titleblock dd a, .contact p a { overflow-wrap: anywhere; }
