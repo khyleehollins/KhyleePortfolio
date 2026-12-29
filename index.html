@@ -1,503 +1,983 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Name — Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#F3EFE4;
-    --paper-line:#d9d2bf;
-    --navy:#173350;
-    --navy-deep:#0f2438;
-    --ink:#22282c;
-    --copper:#B5651D;
-    --copper-soft:#c98a4f;
-    --grid:#c9cfd3;
-    --bg:var(--paper);
-    --fg:var(--ink);
-    --line:var(--navy);
-    --panel:#ffffff;
-    --panel-line:var(--paper-line);
-    --accent:var(--copper);
-    --sub:#5b6670;
-    --transition-speed:.55s;
-  }
-  html[data-mode="blueprint"]{
-    --bg:var(--navy-deep);
-    --fg:#eaf1f7;
-    --line:#bcd6e8;
-    --panel:#193a58;
-    --panel-line:#2c5476;
-    --accent:#f2b25c;
-    --sub:#9fbfd6;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--bg);
-    color:var(--fg);
-    font-family:'IBM Plex Sans', sans-serif;
-    transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 36px 36px;
-    background-attachment: fixed;
-    opacity:0;
-  }
-  html[data-mode="blueprint"] body{
-    background-image:
-      linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
-    background-size: 36px 36px;
-  }
-  body.ready{opacity:1; transition: opacity .4s ease, background var(--transition-speed) ease, color var(--transition-speed) ease;}
-
-  .wrap{max-width:980px; margin:0 auto; padding:28px 24px 80px;}
-
-  h1,h2,h3{
-    font-family:'Big Shoulders Display', sans-serif;
-    text-transform:uppercase;
-    letter-spacing:0.03em;
-    margin:0;
-  }
-
-  /* ---------- Title block ---------- */
-  .titleblock{
-    border:2px solid var(--line);
-    display:grid;
-    grid-template-columns: 1.6fr 1fr;
-    background:var(--panel);
-    transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease;
-  }
-  .titleblock-main{
-    padding:26px 26px 20px;
-    border-right:2px solid var(--line);
-  }
-  .titleblock-main .name{
-    font-size:clamp(34px,6vw,56px);
-    font-weight:800;
-    color:var(--line);
-    line-height:1;
-  }
-  .titleblock-main .role{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:13px;
-    letter-spacing:0.08em;
-    color:var(--sub);
-    margin-top:8px;
-    text-transform:uppercase;
-  }
-  .titleblock-main .about{
-    margin-top:16px;
-    max-width:520px;
-    font-size:15px;
-    line-height:1.55;
-    color:var(--fg);
-  }
-  .titleblock-meta{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-  }
-  .titleblock-meta div{
-    padding:10px 14px;
-    border-bottom:1px solid var(--panel-line);
-    border-right:1px solid var(--panel-line);
-  }
-  .titleblock-meta div:nth-child(even){border-right:none;}
-  .titleblock-meta label{
-    display:block;
-    color:var(--sub);
-    font-size:10px;
-    letter-spacing:0.08em;
-    margin-bottom:4px;
-  }
-  .titleblock-meta a{color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent);}
-
-  /* ---------- Mode toggle ---------- */
-  .modebar{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:14px;
-    margin:14px 0 22px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.1em;
-    color:var(--sub);
-  }
-  .toggle{
-    display:flex;
-    border:2px solid var(--line);
-    border-radius:3px;
-    overflow:hidden;
-    cursor:pointer;
-    user-select:none;
-  }
-  .toggle span{
-    padding:7px 14px;
-    text-transform:uppercase;
-    transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
-  }
-  .toggle span.active{
-    background:var(--line);
-    color:var(--bg);
-  }
-
-  /* ---------- Section framing (dimension-line style) ---------- */
-  .sheet{margin-top:52px;}
-  .sheet-head{
-    display:flex;
-    align-items:baseline;
-    gap:14px;
-    margin-bottom:18px;
-  }
-  .sheet-head .tag{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:var(--accent);
-    border:1px solid var(--accent);
-    padding:2px 8px;
-    border-radius:2px;
-    white-space:nowrap;
-  }
-  .sheet-head h2{
-    font-size:26px;
-    color:var(--line);
-    flex-shrink:0;
-  }
-  .dim-line{
-    flex:1;
-    height:1px;
-    background:
-      repeating-linear-gradient(to right, var(--panel-line) 0 6px, transparent 6px 12px);
-    position:relative;
-    top:1px;
-  }
-
-  /* ---------- Skills ---------- */
-  .spec-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:1px;
-    background:var(--panel-line);
-    border:1px solid var(--panel-line);
-  }
-  .spec-cell{
-    background:var(--panel);
-    padding:16px 18px;
-    transition: background var(--transition-speed) ease;
-  }
-  .spec-cell label{
-    display:block;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:10.5px;
-    letter-spacing:0.08em;
-    color:var(--accent);
-    margin-bottom:8px;
-  }
-  .spec-cell ul{margin:0; padding:0; list-style:none;}
-  .spec-cell li{
-    font-size:14px;
-    padding:3px 0;
-    color:var(--fg);
-    border-bottom:1px dotted var(--panel-line);
-  }
-  .spec-cell li:last-child{border-bottom:none;}
-
-  /* ---------- Revision history (experience) ---------- */
-  .rev-table{
-    width:100%;
-    border-collapse:collapse;
-    font-size:14px;
-  }
-  .rev-table th{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:10.5px;
-    letter-spacing:0.08em;
-    text-align:left;
-    color:var(--sub);
-    border-bottom:2px solid var(--line);
-    padding:6px 10px;
-  }
-  .rev-table td{
-    padding:12px 10px;
-    border-bottom:1px solid var(--panel-line);
-    vertical-align:top;
-  }
-  .rev-table td.rev{
-    font-family:'IBM Plex Mono', monospace;
-    color:var(--accent);
-    font-weight:600;
-    white-space:nowrap;
-  }
-  .rev-table td.date{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:var(--sub);
-    white-space:nowrap;
-  }
-  .rev-table td.role{font-weight:600;}
-  .rev-table td.desc{color:var(--fg); line-height:1.5;}
-  .rev-table tr:hover td{background:var(--panel);}
-
-  /* ---------- Project sheets ---------- */
-  .project{
-    display:grid;
-    grid-template-columns:280px 1fr;
-    gap:0;
-    border:1px solid var(--panel-line);
-    background:var(--panel);
-    transition: background var(--transition-speed) ease;
-  }
-  .project + .project{margin-top:24px;}
-  .project-art{
-    padding:18px;
-    border-right:1px solid var(--panel-line);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-  .project-art svg{width:100%; height:auto; stroke:var(--line); color:var(--line);}
-  .project-body{padding:20px 24px;}
-  .project-body h3{font-size:20px; color:var(--line); margin-bottom:6px;}
-  .project-body .meta{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    color:var(--sub);
-    letter-spacing:0.05em;
-    margin-bottom:12px;
-  }
-  .project-body ul{margin:0; padding-left:18px;}
-  .project-body li{font-size:14px; line-height:1.6; margin-bottom:6px;}
-  .project-body li.todo{
-    color:var(--accent);
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12.5px;
-    list-style:none;
-    margin-left:-18px;
-    margin-top:10px;
-    border-top:1px dashed var(--panel-line);
-    padding-top:8px;
-  }
-
-  /* ---------- Leadership chips ---------- */
-  .chiprow{display:flex; flex-wrap:wrap; gap:12px;}
-  .chip{
-    border:1px solid var(--panel-line);
-    background:var(--panel);
-    padding:14px 18px;
-    flex:1 1 260px;
-    transition: background var(--transition-speed) ease;
-  }
-  .chip .org{font-weight:600; color:var(--line); font-size:15px;}
-  .chip .role{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--sub); margin:4px 0 8px;}
-  .chip p{font-size:13.5px; line-height:1.5; margin:0;}
-  .chip .stat{color:var(--accent); font-weight:600;}
-
-  /* ---------- Footer titleblock ---------- */
-  footer{
-    margin-top:60px;
-    border:2px solid var(--line);
-    background:var(--panel);
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:space-between;
-    align-items:center;
-    padding:16px 22px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    color:var(--sub);
-    letter-spacing:0.06em;
-  }
-  footer a{color:var(--accent); text-decoration:none;}
-
-  @media (max-width:680px){
-    .titleblock{grid-template-columns:1fr;}
-    .titleblock-main{border-right:none; border-bottom:2px solid var(--line);}
-    .spec-grid{grid-template-columns:1fr;}
-    .project{grid-template-columns:1fr;}
-    .project-art{border-right:none; border-bottom:1px solid var(--panel-line);}
-    .rev-table{font-size:12.5px;}
-  }
-
-  :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
-  @media (prefers-reduced-motion: reduce){
-    *{transition:none !important;}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: page title and description (shows in browser tab and Google results) -->
+  <title>Khylee Hollins-Greene | Mechanical Engineering Portfolio</title>
+  <meta name="description" content="Portfolio of Khylee Hollins-Greene, a mechanical engineering student at the University of Pittsburgh: rover builds, a statics bridge, laser-folding research, and leadership work.">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
 
-
-  <div class="titleblock">
-    <div class="titleblock-main">
-      <div class="name">Your<br>Name</div>
-      <div class="role">Your Major · Minor (optional) · Certificate or Focus Area</div>
-      <p class="about">One or two sentences on who you are and what you build — write it like a thesis statement, not a bio. Say what you study, what you've made, and where you're headed.</p>
-    </div>
-    <div class="titleblock-meta">
-      <div><label>Institution</label>Your School</div>
-      <div><label>Grad. Date</label>Month Year</div>
-      <div><label>Email</label><a href="mailto:you@email.edu">you@email.edu</a></div>
-      <div><label>Phone</label>000-000-0000</div>
-      <div><label>LinkedIn</label><a href="#" target="_blank" rel="noopener">/in/your-handle</a></div>
-      <div><label>Portfolio</label><a href="#" target="_blank" rel="noopener">yourname.github.io</a></div>
-    </div>
+<!-- ============================ HEADER / NAV ============================ -->
+<header class="site-header">
+  <div class="wrap">
+    <!-- LOGO: the small KH mark is logo-mark.png (see README, "Swap the logo") -->
+    <a class="brand" href="#top"><img src="logo-mark.png" alt="" width="68" height="42"><span>Khylee Hollins-Greene</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#people">Experience</a></li>
+        <li><a href="#design">Design work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </div>
+</header>
 
-  <div class="modebar">
-    <span>VIEW MODE</span>
-    <div class="toggle" id="modeToggle" role="button" tabindex="0" aria-label="Toggle between sheet and blueprint view">
-      <span id="opt-sheet" class="active">Sheet</span><span id="opt-blueprint">Blueprint</span>
+<main id="main">
+
+<!-- ================================ HERO ================================ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <!-- EDIT: your headline -->
+      <h1>I design parts, print them, break them, and make them better.</h1>
+      <!-- EDIT: your intro -->
+      <p class="lede">I'm Khylee, a junior studying Mechanical Engineering at the University of Pittsburgh, with a minor in Electrical Engineering and a certificate in Innovation, Product Design &amp; Entrepreneurship. I'm looking for hardware and prototyping internships.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See the projects</a>
+        <a class="btn" href="Khylee_Hollins-Greene_Resume.pdf">Download resume (PDF)</a>
+        <a class="btn" href="https://www.linkedin.com/in/khylee-hollins/" rel="noopener">LinkedIn</a>
+      </div>
     </div>
+    <figure class="hero-figure">
+      <img src="hero-print-iterations.jpg" alt="A wooden bench with several 3D-printed rover wheels and tires in black and green, from heavier early versions to lighter later ones." width="1500" height="1125" fetchpriority="high">
+      <figcaption>Wheel and tire prints from our solar rover. Each version cut weight and surface area.</figcaption>
+    </figure>
   </div>
+</section>
 
-  <!-- SKILLS -->
-  <section class="sheet">
-    <div class="sheet-head"><span class="tag">01</span><h2>Specification</h2><div class="dim-line"></div></div>
-    <div class="spec-grid">
-      <div class="spec-cell">
-        <label>Category One</label>
-        <ul><li>Skill</li><li>Skill</li><li>Skill</li></ul>
-      </div>
-      <div class="spec-cell">
-        <label>Category Two</label>
-        <ul><li>Skill</li><li>Skill</li><li>Skill</li></ul>
-      </div>
-      <div class="spec-cell">
-        <label>Category Three</label>
-        <ul><li>Skill</li><li>Skill</li></ul>
+<!-- title block: quick facts. EDIT any value. -->
+<section class="facts" aria-label="Quick facts">
+  <div class="wrap">
+    <dl class="titleblock">
+      <div><dt>Studying</dt><dd>B.S. Mechanical Engineering, Pitt, May 2028</dd></div>
+      <div><dt>Working at</dt><dd>Pitt Makerspace, since Jan 2025</dd></div>
+      <div><dt>Research</dt><dd>Laser folding of plastic, NanoProduct Lab</dd></div>
+      <div><dt>Tools</dt><dd>SolidWorks, MATLAB, FDM printing, laser cutting</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:khh24@pitt.edu">khh24@pitt.edu</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================================ PROJECTS ================================ -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <p>Seven projects. Click a project to open it, then open any heading inside it for the details. Each one says what I did, what went wrong, and what I learned.</p>
+      <div class="acc-controls">
+        <button type="button" class="btn small" data-acc-open="#projects">Open everything</button>
+        <button type="button" class="btn small ghost" data-acc-close="#projects">Close everything</button>
       </div>
     </div>
-  </section>
-
-  <!-- EXPERIENCE / REVISION HISTORY -->
-  <section class="sheet">
-    <div class="sheet-head"><span class="tag">02</span><h2>Revision History</h2><div class="dim-line"></div></div>
-    <table class="rev-table">
-      <thead><tr><th>Rev</th><th>Date</th><th>Role</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr>
-          <td class="rev">A</td>
-          <td class="date">Month Year–<br>Present</td>
-          <td class="role">Job Title<br><span style="color:var(--sub); font-weight:400; font-size:12px;">Organization</span></td>
-          <td class="desc">One or two sentences on what you did and what changed because of it.</td>
-        </tr>
-        <tr>
-          <td class="rev">B</td>
-          <td class="date">Month–Month<br>Year</td>
-          <td class="role">Job Title<br><span style="color:var(--sub); font-weight:400; font-size:12px;">Organization</span></td>
-          <td class="desc">One or two sentences on what you did and what changed because of it.</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="sheet">
-    <div class="sheet-head"><span class="tag">03</span><h2>Project Sheets</h2><div class="dim-line"></div></div>
-
-    <div class="project">
-      <div class="project-art">
-        <svg viewBox="0 0 240 140" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-          <rect x="60" y="40" width="120" height="70" rx="4"/>
-          <line x1="60" y1="60" x2="180" y2="60"/>
-          <line x1="90" y1="60" x2="90" y2="110"/>
-          <line x1="150" y1="60" x2="150" y2="110"/>
-          <circle cx="120" cy="80" r="14"/>
-        </svg>
-      </div>
-      <div class="project-body">
-        <h3>Project Name</h3>
-        <div class="meta">MONTH–MONTH YEAR · CATEGORY / TOOLS USED</div>
-        <ul>
-          <li>What the project was and what problem it solved.</li>
-          <li>What you specifically built, analyzed, or led.</li>
-          <li>How you validated it — testing, data, feedback, or review.</li>
-          <li class="todo">→ Add your strongest number or outcome here: a metric, ranking, or result.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-art">
-        <svg viewBox="0 0 240 140" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-          <line x1="20" y1="105" x2="220" y2="105"/>
-          <line x1="20" y1="105" x2="60" y2="60"/>
-          <line x1="60" y1="60" x2="100" y2="105"/>
-          <line x1="60" y1="60" x2="100" y2="60"/>
-          <line x1="100" y1="60" x2="140" y2="105"/>
-          <line x1="100" y1="60" x2="140" y2="60"/>
-          <line x1="140" y1="60" x2="180" y2="105"/>
-          <line x1="140" y1="60" x2="180" y2="60"/>
-          <line x1="180" y1="60" x2="220" y2="105"/>
-        </svg>
-      </div>
-      <div class="project-body">
-        <h3>Project Name</h3>
-        <div class="meta">MONTH–MONTH YEAR · CATEGORY / TOOLS USED</div>
-        <ul>
-          <li>What the project was and what problem it solved.</li>
-          <li>What you specifically built, analyzed, or led.</li>
-          <li>How you validated it — testing, data, feedback, or review.</li>
-          <li class="todo">→ Add your strongest number or outcome here: a metric, ranking, or result.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- LEADERSHIP -->
-  <section class="sheet">
-    <div class="sheet-head"><span class="tag">04</span><h2>Leadership</h2><div class="dim-line"></div></div>
-    <div class="chiprow">
-      <div class="chip">
-        <div class="org">Organization Name</div>
-        <div class="role">Your Role · Month Year–Present</div>
-        <p>What you're responsible for and one concrete thing you've delivered.</p>
-      </div>
-      <div class="chip">
-        <div class="org">Organization Name</div>
-        <div class="role">Your Role · Month Year–Present</div>
-        <p>What you're responsible for, ideally with a <span class="stat">number</span> attached.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span>DRAWN BY: YOUR NAME</span>
-    <span>SCALE: N.T.S.</span>
-    <span>REV: B</span>
-    <span><a href="mailto:you@email.edu">you@email.edu</a> · 000-000-0000</span>
-  </footer>
-
+    <div class="acc-list">
+<details class="acc project" id="rover-1">
+  <summary>
+    <span class="acc-head"><h3 class="acc-name">Solar-powered rover</h3><span class="acc-line">A team of five built a rover that runs on a solar panel. The first version wouldn't move, so we diagnosed why and rebuilt it.</span></span>
+    <span class="acc-icon" aria-hidden="true"></span>
+    <span class="chips" aria-label="Skills used"><span class="chip">SolidWorks</span><span class="chip">3D printing</span><span class="chip">Soldering</span><span class="chip">Laser cutting</span></span>
+  </summary>
+  <div class="acc-body">
+    <p class="summary">Our team built a small rover powered only by a solar panel. It had to carry a metal weight and get over obstacles on almost no power. The first version spun its wheels and went nowhere, so most of the project was figuring out why and rebuilding it.</p>
+    <dl class="titleblock">
+  <div><dt>Team</dt><dd>5 students</dd></div>
+  <div><dt>Term</dt><dd>Fall 2025</dd></div>
+  <div><dt>My part</dt><dd>Soldering, concept sketches, design logbook</dd></div>
+  <div><dt>Tools</dt><dd>SolidWorks, FDM printing (PLA and TPU), laser cutting, soldering</dd></div>
+</dl>
+    <div class="subs">
+<details class="sub" open>
+  <summary><span>What I did</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<ul>
+  <li><strong>Soldering.</strong> I soldered the rover's electrical connections. I was the only person on the team who knew how to solder correctly, and the rover could not run without those joints.</li>
+  <li><strong>Concept sketches</strong> for lightweight wheels, a lower center of gravity, and a segmented body.</li>
+  <li><strong>A reflective solar funnel</strong> that I proposed. In design review we learned it added weight for little extra power, so we dropped it. Testing an idea and dropping it was the right call.</li>
+  <li><strong>Prototyping.</strong> Worked with the team through three revisions of the printed wheels, tires, and legs, cutting weight each time.</li>
+  <li><strong>Design logbook.</strong> Kept the team's record of sketches, CAD, design reviews, and test results as Recorder.</li>
+</ul>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>The brief</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<ul>
+  <li>Fit inside a 30 cm cube.</li>
+  <li>Use no more than 0.2 W of power.</li>
+  <li>Carry a 100 g metal payload.</li>
+  <li>Drive over obstacles with no steering or outside help.</li>
+</ul>
+<p>We ranked our goals with a pairwise comparison chart. Capturing light and carrying the load scored highest, and speed scored lowest, so we chose stability over speed. Our first design was a six-wheel rover with rigid TPU tires (TPU is a flexible 3D-printing plastic).</p>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>How it went: it spun, but it didn't move</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>When we assembled it, the wheels turned fast in the air, but on the floor the rover barely moved. We worked out two causes: it was too heavy, and the rigid TPU tires added too much resistance for our small motor.</p>
+<h4>What we changed</h4>
+<ul>
+  <li>Removed the TPU tires.</li>
+  <li>Dropped the middle wheel and its legs, which added weight without helping stability or drive.</li>
+  <li>Replaced a three-piece PLA axle with a single metal axle, which fixed alignment.</li>
+  <li>Added a rubber band for balance and traction. It also worked as light suspension.</li>
+  <li>Reprinted the flywheel and motor attachment with a deeper profile and a larger fillet so the rubber band runs more smoothly.</li>
+  <li>Added laser-cut wood and dowels to mount the solar panel and support the motor.</li>
+</ul>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>Result and what I learned</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p><strong>Result:</strong> the rebuilt rover completed the course.</p>
+<ul>
+  <li>Plan for less weight than you think you can have, then add. Starting too heavy cost us the most.</li>
+  <li>Narrower wheels with a larger diameter would work better than wide, heavy ones.</li>
+  <li>Put tight-fitting washers on every rotating part so nothing drifts.</li>
+  <li>The rubber-band suspension was an accident that worked. Next time I'd design it on purpose.</li>
+</ul>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>Photos and diagrams</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<div class="figs ">
+<figure>
+  <button class="zoom r32 contain" type="button"><img src="rover-cad-assembly.jpg" alt="SolidWorks assembly of the rover: a flat frame with two openings, four legs, large wheels, and two flywheels." loading="lazy"></button>
+  <figcaption>The original CAD assembly in SolidWorks, before the changes.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="rover-tpu-wheel-cad.jpg" alt="CAD of a six-spoke wheel with a ribbed outer tire." loading="lazy"></button>
+  <figcaption>First TPU wheel design.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43" type="button"><img src="rover-leg-iterations.jpg" alt="Three green 3D-printed legs lying on a workbench, showing the first and second versions." loading="lazy"></button>
+  <figcaption>Printed leg versions, first and second.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43" type="button"><img src="hero-print-iterations.jpg" alt="Printed wheels and tires in black and green, from heavier early versions to lighter later ones." loading="lazy"></button>
+  <figcaption>Wheel and tire prints. Each version cut weight and surface area.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43" type="button"><img src="rover-pretest-build.jpg" alt="The assembled rover on a table with a large green wheel in front, a white flywheel, and wooden dowels supporting the motor." loading="lazy"></button>
+  <figcaption>The rebuilt rover before testing, with the metal axle, wooden dowels, and new flywheel.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="rover-flywheel-cad.jpg" alt="CAD of a flat flywheel with a rounded groove around its edge." loading="lazy"></button>
+  <figcaption>Revised flywheel, CAD (from this rover's logbook).</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="rover-motor-attachment-cad.jpg" alt="CAD of a small V-shaped pulley that attaches to the motor shaft." loading="lazy"></button>
+  <figcaption>Motor attachment, CAD (from this rover's logbook).</figcaption>
+</figure>
 </div>
+  </div>
+</details>
+    </div>
+  </div>
+</details>
+<details class="acc project" id="rover-2">
+  <summary>
+    <span class="acc-head"><h3 class="acc-name">Self-stopping rover</h3><span class="acc-line">The same team built a rover that starts when pushed, drives straight, grabs a ring, and stops itself.</span></span>
+    <span class="acc-icon" aria-hidden="true"></span>
+    <span class="chips" aria-label="Skills used"><span class="chip">CAD redesign</span><span class="chip">3D printing</span><span class="chip">Soldering</span><span class="chip">Circuits</span></span>
+  </summary>
+  <div class="acc-body">
+    <p class="summary">Same team, new rules. This rover had to be started by the rover ahead of it, drive straight, pull down a ring with an attached tool, and then shut itself off with no remote and no code. I took over the engineering for part of this project and redesigned the part that drives the wheels.</p>
+    <dl class="titleblock">
+  <div><dt>Team</dt><dd>5 students</dd></div>
+  <div><dt>Term</dt><dd>Fall 2025</dd></div>
+  <div><dt>My part</dt><dd>Flywheel redesign, soldering, concept sketch, design logbook</dd></div>
+  <div><dt>Tools</dt><dd>SolidWorks, FDM printing, soldering, simple circuit design</dd></div>
+</dl>
+    <div class="subs">
+<details class="sub" open>
+  <summary><span>What I did</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<ul>
+  <li><strong>Redesigned the motor flywheel.</strong> The flywheel is the grooved wheel on the motor that carries the rubber band that drives the rover. Its groove was V-shaped and held the rubber band poorly, so I made it smooth and wider, reprinted it, and installed it. Our team's Nov 19 meeting notes assign this job to me, to increase torque.</li>
+  <li><strong>Took over the engineering over break.</strong> While my teammates were away, I redesigned and reprinted the flywheel myself so the project stayed on schedule.</li>
+  <li><strong>Soldering.</strong> I soldered the wiring for the rover's circuit. I was the only one on the team who knew how to solder correctly.</li>
+  <li><strong>Concept sketch</strong> for a lower center of mass, thin textured wheels, and rods that flip a switch.</li>
+  <li><strong>Design logbook.</strong> Kept the record of sketches, CAD, design reviews, and tests as Recorder.</li>
+</ul>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>The task and how it stops itself</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>The rover had to be started by a button on the rover ahead of us, move straight forward with little bouncing, pull down a ring target with a tool on the rover, then stop on its own with a built-in mechanism.</p>
+<p>To stop, a string spools onto a flywheel as the rover drives. When enough string has wound on, it pulls a switch and opens the motor circuit. Our first string length was wrong, so we recalculated it.</p>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>Design review</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>The reviewer said we were on the right track and told us to narrow our ring-grabbing spike to a single point, because grabbing two rings only counts as the larger one. We hadn't known that.</p>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>Result and what I learned</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p><strong>Result:</strong> it drove the full distance and stopped on its own. It grabbed only part of the ring target, so next time I'd make the hook a single, focused point from the start.</p>
+<p>A part that looks fine in CAD can still fail in use, as the V-groove did with a rubber band. I now check how a part works with what touches it, not only how it looks.</p>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>Photos and diagrams</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<div class="figs ">
+<figure>
+  <button class="zoom r34" type="button"><img src="rover2-finished.jpg" alt="The finished rover held in a hand: a blue frame, black legs, wooden dowel with string, and a green straw." loading="lazy"></button>
+  <figcaption>The finished rover.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r34 contain" type="button"><img src="rover2-concept-sketch.jpg" alt="Pencil and blue-ink sketch of a rover with a lowered center of mass and rods that flip a switch." loading="lazy"></button>
+  <figcaption>My early concept sketch.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="rover2-frame-cad.jpg" alt="SolidWorks model of the rover frame with legs, wheels, and two grooved flywheels." loading="lazy"></button>
+  <figcaption>Frame, wheels, and the two flywheels, in SolidWorks.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="rover2-circuit.jpg" alt="Hand-drawn diagram of a battery, switch, and motor, with a string that pulls the switch off." loading="lazy"></button>
+  <figcaption>Team circuit diagram for starting and stopping.</figcaption>
+</figure>
+</div>
+  </div>
+</details>
+    </div>
+  </div>
+</details>
+<details class="acc project" id="bridge">
+  <summary>
+    <span class="acc-head"><h3 class="acc-name">Wooden truss bridge</h3><span class="acc-line">A 244 g poplar bridge that held 459.8 lbf against a 400 lbf requirement.</span></span>
+    <span class="acc-icon" aria-hidden="true"></span>
+    <span class="chips" aria-label="Skills used"><span class="chip">Woodworking</span><span class="chip">Project management</span><span class="chip">MATLAB</span><span class="chip">SolidWorks</span></span>
+  </summary>
+  <div class="acc-body">
+    <p class="summary">We designed and built a bridge from 3/8 in poplar wood that had to hold at least 400 lbf and be as light and cheap as possible. It held 459.8 lbf. I was the Project Manager, and I did the woodworking.</p>
+    <dl class="titleblock">
+  <div><dt>Team</dt><dd>4 students</dd></div>
+  <div><dt>Term</dt><dd>Fall 2025</dd></div>
+  <div><dt>My role</dt><dd>Project Manager, and the woodworking</dd></div>
+  <div><dt>Tools</dt><dd>Woodworking, MATLAB, SolidWorks, LaTeX</dd></div>
+</dl>
+    <div class="subs">
+<details class="sub" open>
+  <summary><span>What I did</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<ul>
+  <li><strong>Woodworking.</strong> I did the woodworking for the bridge, including <strong>rabbet joints</strong>. In a rabbet (half-lap) joint you cut away half the thickness of a piece so it overlaps another piece and sits flush with it. Cutting these joints let more members meet at one point and kept the surfaces flat. Our four rabbeted members were AC, AF, BF, and BE.</li>
+  <li><strong>Project management.</strong> I kept the schedule in a Gantt chart, ordered materials through the Makerspace, tracked deadlines, and oversaw the technical report.</li>
+  <li><strong>Analysis, as a team.</strong> We found each member's force with the method of joints, solved in MATLAB, and checked the geometry in SolidWorks. Because the rabbeted members were half as thick where they were cut, we used a different stress formula for them.</li>
+</ul>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>Results</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<dl class="readout">
+  <div><dt>Load held</dt><dd>459.8 lbf</dd></div>
+  <div><dt>Target</dt><dd>400 lbf</dd></div>
+  <div><dt>Rank</dt><dd>22 of 54</dd></div>
+</dl>
+<p>The bridge also had to score well on a performance index, which rewards load held per unit of weight and cost. Ours scored 89.6, against a minimum of 50.</p>
+<div class="callout"><p><strong>In plain terms:</strong> a truss is a frame made of triangles, which spread a load out so each piece carries only a little of it.</p></div>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>The design</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>Two modified K-truss attempts failed at the main beam and at a pin. We switched to a modified King truss because it needs the fewest pins, added two pins inset from the ends to move load off the center, and placed the cross beams above the main beam.</p>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>What went wrong, and what I learned</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>Our analysis predicted about 600 lbf. On test day the bridge was too tall for the test apparatus, so we trimmed the cross beams to about half their height at the last minute. That cut their cross-section, raised the shear stress, and the bridge failed in the cross beams at 459.8 lbf.</p>
+<p>Measure the test setup before you build. And when a last-minute change touches the part that carries load, redo the math before you test.</p>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>Photos and diagrams</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<div class="figs ">
+<figure>
+  <button class="zoom r21" type="button"><img src="bridge-side.jpg" alt="Side view of the finished wooden truss bridge lying on a gray floor." loading="lazy"></button>
+  <figcaption>The finished bridge, side view.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r21" type="button"><img src="bridge-top.jpg" alt="Top view of the wooden truss bridge showing both trusses and the cross beams." loading="lazy"></button>
+  <figcaption>Top view.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r21 contain" type="button"><img src="bridge-matlab.jpg" alt="MATLAB plot of the truss with tension members in blue, compression members in red, and reaction forces labeled." loading="lazy"></button>
+  <figcaption>MATLAB check of member forces: blue is tension, red is compression.</figcaption>
+</figure>
+</div>
+  </div>
+</details>
+    </div>
+  </div>
+</details>
+<details class="acc project" id="pullup">
+  <summary>
+    <span class="acc-head"><h3 class="acc-name">Pull-up bar failure analysis</h3><span class="acc-line">Will a wall-mounted pull-up bar hold a 100 kg person once, and will it last with repeated use? It holds once, but fails from fatigue. I redesigned it.</span></span>
+    <span class="acc-icon" aria-hidden="true"></span>
+    <span class="chips" aria-label="Skills used"><span class="chip">Stress analysis</span><span class="chip">Fatigue</span><span class="chip">Mohr's circle</span><span class="chip">Redesign</span></span>
+  </summary>
+  <div class="acc-body">
+    <p class="summary">A wall-mounted pull-up bar has a 100 kg person hanging from its handle. The question: does it bend permanently, and does it survive being used again and again? The scenario was given. The analysis, and the redesign at the end, were my work.</p>
+    <dl class="titleblock">
+  <div><dt>Course</dt><dd>MEMS 1028, Fall 2026</dd></div>
+  <div><dt>Type</dt><dd>Individual final project</dd></div>
+  <div><dt>My part</dt><dd>All of the analysis and the presentation</dd></div>
+  <div><dt>Methods</dt><dd>Statics, stress analysis, Mohr's circle, failure theories, fatigue</dd></div>
+</dl>
+    <div class="subs">
+<details class="sub" open>
+  <summary><span>The short answer</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>The original 32 mm steel bar does not yield under one load, with a safety factor of about 2.5. But with repeated use it is predicted to crack at the fillet where it meets the wall, with a safety factor of about 0.8. A safety factor below 1 means failure is expected. I redesigned it, and the new version passes.</p>
+<div class="callout"><p><strong>In plain terms:</strong> one pull-up won't hurt it, but thousands of them will, because a tiny crack starts at the sharp inside corner by the wall and grows a little each time.</p></div>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>How I worked it out</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<ol class="steps">
+  <li><strong>Simplify the problem.</strong> Treat the wall as a rigid fixed support and the bar as an L-shaped beam with a 1000 N load at the handle tip.</li>
+  <li><strong>Find the forces at the wall.</strong> A free-body diagram gives a 1000 N vertical force, a 600 N·m bending moment, and a 300 N·m twisting moment (torque).</li>
+  <li><strong>Find the weakest spot.</strong> Everything peaks where the bar meets the wall, and the fillet that raises stress is there too.</li>
+  <li><strong>Calculate stress at the top of the bar.</strong> Bending gives 186.5 MPa and twisting gives 46.6 MPa of shear.</li>
+  <li><strong>Account for the sharp corner.</strong> The fillet multiplies the stress for fatigue (about 1.7 for bending and 1.4 for twisting, read from design charts).</li>
+  <li><strong>Use Mohr's circle</strong> to find the principal stresses (197.5 and -11.0 MPa) and the maximum shear (104.3 MPa).</li>
+  <li><strong>Check static failure</strong> with two theories, von Mises (2.61) and Tresca (2.54). Both say it won't yield.</li>
+  <li><strong>Check fatigue</strong> using the Goodman (0.82) and Soderberg (0.79) criteria, with the endurance limit lowered for surface finish, size, and reliability. Both say it will fail.</li>
+  <li><strong>Redesign.</strong> A thicker bar and a bigger fillet cut the stress by more than half.</li>
+</ol>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>Original versus redesign</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<table class="data">
+  <thead><tr><th scope="col"></th><th scope="col">Original</th><th scope="col">Redesign</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Bar diameter</th><td>32 mm</td><td>40 mm</td></tr>
+    <tr><th scope="row">Shoulder and fillet radius</th><td>40 mm and 3 mm</td><td>50 mm and 6 mm</td></tr>
+    <tr><th scope="row">Static safety factor (von Mises)</th><td>2.61</td><td>5.09</td></tr>
+    <tr><th scope="row">Fatigue, Goodman</th><td>0.82 (fails)</td><td>1.78 (passes)</td></tr>
+    <tr><th scope="row">Fatigue, Soderberg</th><td>0.79 (fails)</td><td>1.72 (passes)</td></tr>
+  </tbody>
+</table>
+<p class="muted">Assumptions: AISI 1045 cold-drawn steel (yield 530 MPa, ultimate 625 MPa), a static 1000 N load, bar weight ignored (less than 5 percent of the wall moment), and stress-concentration values estimated from charts. The redesign's values are chart estimates.</p>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>What I learned</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>A design that passes the one-time test can still fail from repeated use, so any part that is loaded over and over needs a fatigue check. Small changes to geometry, like a larger fillet, can matter more than the material.</p>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>Diagrams</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<div class="figs ">
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="pullup-system.png" alt="Diagram of a wall-mounted pull-up bar with a 1000 newton load at the handle, a 600 millimeter bar and a 300 millimeter handle." loading="lazy"></button>
+  <figcaption>The system: a 1000 N load at the end of the handle.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="pullup-free-body.png" alt="Free-body diagram showing the vertical force, bending moment, and torque at the wall." loading="lazy"></button>
+  <figcaption>Free-body diagram: the forces at the wall.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="pullup-mohr-circle.png" alt="Mohr's circle showing principal stresses of 197.5 and negative 11.0 megapascals and a maximum shear of 104.3 megapascals." loading="lazy"></button>
+  <figcaption>Mohr's circle for the critical point.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="pullup-static-failure.png" alt="Plot of the von Mises and Tresca failure limits with the bar's stress state inside both." loading="lazy"></button>
+  <figcaption>Static check: the bar's stress state sits inside both failure limits.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="pullup-fatigue-original.png" alt="Fatigue diagram with the original bar plotted outside the Goodman and Soderberg safe region." loading="lazy"></button>
+  <figcaption>Fatigue check: the original bar is outside the safe region.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="pullup-fatigue-redesign.png" alt="Fatigue diagram with the redesigned bar plotted inside the Goodman and Soderberg safe region." loading="lazy"></button>
+  <figcaption>The redesign is inside the safe region.</figcaption>
+</figure>
+</div>
+  </div>
+</details>
+    </div>
+  </div>
+</details>
+<details class="acc project" id="fluids">
+  <summary>
+    <span class="acc-head"><h3 class="acc-name">Fluid flow between cylinders</h3><span class="acc-line">I worked out the exact speed of fluid in the gap between a rod and a pipe, then compared it with a computer simulation.</span></span>
+    <span class="acc-icon" aria-hidden="true"></span>
+    <span class="chips" aria-label="Skills used"><span class="chip">Fluid mechanics</span><span class="chip">MATLAB</span><span class="chip">ANSYS results</span></span>
+  </summary>
+  <div class="acc-body">
+    <p class="summary">Picture a rod inside a pipe, with fluid in the gap. I worked out exact formulas for how fast the fluid moves at every distance from the center, for four situations, and then checked them against an ANSYS computer simulation.</p>
+    <dl class="titleblock">
+  <div><dt>Course</dt><dd>Fluid mechanics</dd></div>
+  <div><dt>My part</dt><dd>Derivations and MATLAB comparison plots</dd></div>
+  <div><dt>Methods</dt><dd>Navier-Stokes equations, boundary conditions, shear stress</dd></div>
+  <div><dt>Tools</dt><dd>MATLAB, ANSYS results</dd></div>
+</dl>
+    <div class="subs">
+<details class="sub" open>
+  <summary><span>What I did</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<ul>
+  <li><strong>Derived the velocity profiles by hand.</strong> I started from the Navier-Stokes equations in cylindrical coordinates, crossed out the terms that are zero for steady, symmetric flow, integrated, and applied the boundary conditions at the inner (1 m) and outer (3 m) walls.</li>
+  <li><strong>Four cases:</strong> (a) the inner cylinder spinning at 1 rad/s, (b) the inner cylinder sliding along its axis at 0.5 m/s, (c) fluid pushed along the gap by a pressure difference, and (d) all three at once.</li>
+  <li><strong>Computed the shear stress</strong> on the inner wall: 3.756 Pa in the axial direction and -2.25 Pa in the swirl direction.</li>
+  <li><strong>Wrote a MATLAB script</strong> that plots my formulas against the ANSYS results for six velocity profiles. The ANSYS data was provided by the course.</li>
+</ul>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>What the comparison showed</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>The two simple cases (a and b) matched the simulation almost exactly. In the pressure-driven case and the combined case, the simulation's peak speed was a bit lower than my formula's. In the combined case, the simulation also showed some flow toward and away from the center wall, where my formula assumes there is none.</p>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>What I learned</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>Hand solutions assume an ideal flow, and a simulation includes more of the real behavior, so comparing the two is a good way to find out which assumptions matter. When the two disagree, I'd check the simulation's boundary conditions and mesh first.</p>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>Plots</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<div class="figs one">
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="fluid-velocity-profiles.png" alt="Six stacked plots of velocity against radius, comparing the analytical solution in green with the ANSYS result in red dashes." loading="lazy"></button>
+  <figcaption>My analytical solutions (green) against ANSYS (red dashed), for the six velocity profiles.</figcaption>
+</figure>
+</div>
+  </div>
+</details>
+    </div>
+  </div>
+</details>
+<details class="acc project" id="research">
+  <summary>
+    <span class="acc-head"><h3 class="acc-name">Folding plastic with a laser</h3><span class="acc-line">Undergraduate research in the NanoProduct Lab: I tested a green laser for folding shape memory plastic into 3D shapes, and found settings that fold it without cutting or melting it.</span></span>
+    <span class="acc-icon" aria-hidden="true"></span>
+    <span class="chips" aria-label="Skills used"><span class="chip">Lab research</span><span class="chip">Experiment design</span><span class="chip">Data analysis</span><span class="chip">Microscopy</span></span>
+  </summary>
+  <div class="acc-body">
+    <p class="summary">I tested a pulsed 532 nm green laser as a way to fold shape memory plastic sheets into 3D shapes. I ran the experiments, mapped which laser settings cut, score, melt, or fold the plastic, and found a window where it folds cleanly.</p>
+    <dl class="titleblock">
+  <div><dt>Lab</dt><dd>NanoProduct Lab (Bedewy Research Group), University of Pittsburgh</dd></div>
+  <div><dt>Program</dt><dd>MEMS FIRE summer research program, July 31, 2026 presentation</dd></div>
+  <div><dt>Role</dt><dd>Undergraduate Researcher (summer program, then in the lab for fall 2026)</dd></div>
+  <div><dt>Dates</dt><dd>May 2026 to Nov 2026</dd></div>
+  <div><dt>Mentors</dt><dd>PI Dr. Mostafa Bedewy, technical mentor Mirza Sahaluddin</dd></div>
+  <div><dt>Equipment</dt><dd>Pulsed 532 nm laser system, Keyence digital microscope, camera on a 3D-printed mount</dd></div>
+</dl>
+    <div class="subs">
+<details class="sub" open>
+  <summary><span>The idea, in plain terms</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>Plastic sheets that shrink when heated can fold themselves. If you heat a line on one side of the sheet, that side shrinks more than the other, and the sheet bends along the line. This is like sheet metal work: a flat sheet becomes a 3D shape with no mold.</p>
+<p>My lab had already studied this with CO<sub>2</sub> and near-infrared lasers, and both showed great promise. I tested a different tool, a pulsed 532 nm green laser, to find out which settings make it fold the plastic cleanly instead of cutting, scoring, or melting it.</p>
+<dl class="key">
+  <div><dt>Shape memory polymer (SMP)</dt><dd>A plastic that shrinks when it is heated past a certain temperature.</dd></div>
+  <div><dt>Glass transition (T<sub>g</sub>)</dt><dd>The temperature where the plastic softens enough to shrink.</dd></div>
+  <div><dt>Pass</dt><dd>One trip of the laser along the same line. More passes put more heat into the line.</dd></div>
+  <div><dt>Defocus</dt><dd>Moving the sample away from the laser's sharpest point, so the beam is wider and gentler.</dd></div>
+  <div><dt>Interval</dt><dd>A pause between passes, so the plastic can cool a little before the next one.</dd></div>
+  <div><dt>Fold angle</dt><dd>How far the sheet bends. Zero means flat.</dd></div>
+</dl>
+  </div>
+</details>
+<details class="sub" open>
+  <summary><span>What I did</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<ul>
+  <li><strong>Ran the experiments myself.</strong> I trained on the laser system, set up the experiment, ran the studies, and recorded the results on video and in microscope images.</li>
+  <li><strong>Prepared the samples.</strong> I cut the plastic into 10 x 20 mm pieces, cleaned each with isopropanol, and taped it to a 3D-printed mount that holds a camera, so every test was filmed the same way.</li>
+  <li><strong>Changed one thing at a time.</strong> The laser has six settings I could control: frequency, power, speed, defocus, number of passes, and the interval between passes.</li>
+  <li><strong>Measured the results.</strong> I pulled the fold angle out of each test, plotted it against the settings, and judged the quality of each fold.</li>
+  <li><strong>Presented the work</strong> at the MEMS FIRE program on July 31, 2026, then kept running experiments in the lab through November 2026.</li>
+</ul>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>The research plan</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<ol class="steps">
+  <li><strong>Phase 1: Get set up.</strong> Train on the laser system and work out the experimental setup.</li>
+  <li><strong>Phase 2: Learn what each setting does.</strong> Study power versus speed and passes versus speed, first with the laser in focus, then defocused. Later I added a study of the interval between passes.</li>
+  <li><strong>Phase 3: Analyze.</strong> Pull out the numbers and plot them, and judge the quality of each fold.</li>
+</ol>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>What I found, step by step</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<ol class="steps">
+  <li><strong>In focus, the laser cuts instead of folding.</strong> I tested frequencies of 10, 100, 250, and 400 kHz, powers of 10 to 80 percent, and speeds of 25 to 400 mm/s. In focus, the beam is so small that it delivers too much energy at slow speeds and cuts the sheet, and at higher speeds it only scores the surface. Adding passes in focus also did not produce real folds.</li>
+  <li><strong>Defocusing to 21 mm gives a window where it folds without cutting.</strong> I tested 7, 14, and 21 mm. The two closer distances cut through, and 21 mm scored the sheet without cutting.</li>
+  <li><strong>Folds appear, but they are inconsistent.</strong> At 21 mm, 10 kHz, and 80 percent power, repeating the passes-versus-speed study gave folds, but results varied a lot when the sheet deformed heavily.</li>
+  <li><strong>A pause between passes cleans up the fold.</strong> The lab's laser system gained a setting for the interval between passes. Adding a 0.3 s or 0.6 s pause limited melting and bulging.</li>
+  <li><strong>Fold angle depends on passes, speed, and interval.</strong> Faster speeds need more passes to fold. A longer interval lowers the fastest speed that still makes a viable fold, most likely because the plastic cools too quickly to reach its glass transition temperature.</li>
+</ol>
+<p>At the best settings I tested, sheets folded to about 90 degrees. For comparison, the green laser folded at about 2.55 W of power, against 9.17 W for near-infrared and 13.83 W for CO<sub>2</sub>.</p>
+  </div>
+</details>
+<details class="sub" open>
+  <summary><span>Videos of the folding</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>These are my recordings of the laser folding the plastic. Press play on any clip. The first one shows a single test, and the grid below it compares six conditions run at the same speed and number of passes.</p>
+<h4>One test: 200 mm/s, 12 passes, 0.3 s pause</h4>
+<div class="figs one">
+<figure class="vid">
+  <video controls preload="none" playsinline poster="lab-200mms-12passes-0p3s.jpg" aria-label="200 millimeters per second, 12 passes, 0.3 second pause: the laser folding a plastic sheet">
+    <source src="lab-200mms-12passes-0p3s.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="lab-200mms-12passes-0p3s.mp4">Download it</a>.
+  </video>
+  <figcaption>200 mm/s, 12 passes, 0.3 s pause. The laser spot is on the sample as it folds.</figcaption>
+</figure>
+</div>
+<h4>Six conditions: 200 mm/s, 15 passes, 10 kHz</h4>
+<div class="vgrid" role="group" aria-label="Six clips at 200 millimeters per second, 15 passes, 10 kilohertz">
+<span class="vh" aria-hidden="true"></span><span class="vh" aria-hidden="true">No pause</span><span class="vh" aria-hidden="true">0.3 s pause</span><span class="vh" aria-hidden="true">0.6 s pause</span>
+<span class="vh row" aria-hidden="true">In focus</span>
+<figure class="vid">
+  <video controls preload="none" playsinline poster="lab-infocus-no-interim.jpg" aria-label="In focus, no pause between passes, 200 millimeters per second, 15 passes">
+    <source src="lab-infocus-no-interim.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="lab-infocus-no-interim.mp4">Download it</a>.
+  </video>
+  <figcaption>In focus, no pause.</figcaption>
+</figure>
+<figure class="vid">
+  <video controls preload="none" playsinline poster="lab-infocus-0p3s.jpg" aria-label="In focus, 0.3 second pause between passes, 200 millimeters per second, 15 passes">
+    <source src="lab-infocus-0p3s.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="lab-infocus-0p3s.mp4">Download it</a>.
+  </video>
+  <figcaption>In focus, 0.3 s pause.</figcaption>
+</figure>
+<figure class="vid">
+  <video controls preload="none" playsinline poster="lab-infocus-0p6s.jpg" aria-label="In focus, 0.6 second pause between passes, 200 millimeters per second, 15 passes">
+    <source src="lab-infocus-0p6s.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="lab-infocus-0p6s.mp4">Download it</a>.
+  </video>
+  <figcaption>In focus, 0.6 s pause.</figcaption>
+</figure>
+<span class="vh row" aria-hidden="true">21 mm defocus</span>
+<figure class="vid">
+  <video controls preload="none" playsinline poster="lab-21mm-no-interim.jpg" aria-label="21 millimeters defocus, no pause between passes, 200 millimeters per second, 15 passes">
+    <source src="lab-21mm-no-interim.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="lab-21mm-no-interim.mp4">Download it</a>.
+  </video>
+  <figcaption>21 mm defocus, no pause.</figcaption>
+</figure>
+<figure class="vid">
+  <video controls preload="none" playsinline poster="lab-21mm-0p3s.jpg" aria-label="21 millimeters defocus, 0.3 second pause between passes, 200 millimeters per second, 15 passes">
+    <source src="lab-21mm-0p3s.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="lab-21mm-0p3s.mp4">Download it</a>.
+  </video>
+  <figcaption>21 mm defocus, 0.3 s pause.</figcaption>
+</figure>
+<figure class="vid">
+  <video controls preload="none" playsinline poster="lab-21mm-0p6s.jpg" aria-label="21 millimeters defocus, 0.6 second pause between passes, 200 millimeters per second, 15 passes">
+    <source src="lab-21mm-0p6s.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="lab-21mm-0p6s.mp4">Download it</a>.
+  </video>
+  <figcaption>21 mm defocus, 0.6 s pause.</figcaption>
+</figure>
+</div>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>Charts</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<div class="figs">
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="lab-chart-infocus.jpg" alt="Four plots of fold angle against speed at 10, 100, 250, and 400 kilohertz, with the laser in focus. Fold angles stay small." loading="lazy"></button>
+  <figcaption>In focus: fold angle against speed at four frequencies. The angles stay small.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="lab-chart-21mm-single.jpg" alt="Plot of fold angle against speed for a single pass at 21 millimeters defocus and 10 kilohertz, at four power levels." loading="lazy"></button>
+  <figcaption>21 mm defocus, single pass: fold angle against speed.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="lab-chart-no-interim.jpg" alt="Plot of fold angle against speed for 3, 6, 9, and 12 passes with no interval, with large error bars." loading="lazy"></button>
+  <figcaption>No pause between passes: folds appear, but the results vary a lot (error bars).</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="lab-chart-0p3s.jpg" alt="Plot of fold angle against number of passes with a 0.3 second interval, for speeds from 50 to 300 millimeters per second. Slower speeds reach about 90 degrees in fewer passes." loading="lazy"></button>
+  <figcaption>With a 0.3 s pause: fold angle against number of passes, at six speeds.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="lab-chart-0p6s.jpg" alt="Plot of fold angle against number of passes with a 0.6 second interval. Only the 150 millimeters per second speed folds." loading="lazy"></button>
+  <figcaption>With a 0.6 s pause: fewer speeds produce a fold.</figcaption>
+</figure>
+</div>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>Microscope images of the folds</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>All six samples were run at 200 mm/s, 15 passes, and 10 kHz. The top row was in focus and the bottom row was defocused 21 mm. The columns are no pause, a 0.3 s pause, and a 0.6 s pause between passes.</p>
+<div class="figs">
+<figure>
+  <button class="zoom r43" type="button"><img src="lab-scope-infocus-none.jpg" alt="Microscope image of a fold made in focus with no interval." loading="lazy"></button>
+  <figcaption>In focus, no pause.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43" type="button"><img src="lab-scope-infocus-0p3s.jpg" alt="Microscope image of a fold made in focus with a 0.3 second interval." loading="lazy"></button>
+  <figcaption>In focus, 0.3 s pause.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43" type="button"><img src="lab-scope-infocus-0p6s.jpg" alt="Microscope image of a fold made in focus with a 0.6 second interval." loading="lazy"></button>
+  <figcaption>In focus, 0.6 s pause.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43" type="button"><img src="lab-scope-21mm-none.jpg" alt="Microscope image of a fold made at 21 millimeters defocus with no interval." loading="lazy"></button>
+  <figcaption>21 mm defocus, no pause.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43" type="button"><img src="lab-scope-21mm-0p3s.jpg" alt="Microscope image of a sharp fold made at 21 millimeters defocus with a 0.3 second interval." loading="lazy"></button>
+  <figcaption>21 mm defocus, 0.3 s pause.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43" type="button"><img src="lab-scope-21mm-0p6s.jpg" alt="Microscope image of a shallow bend made at 21 millimeters defocus with a 0.6 second interval." loading="lazy"></button>
+  <figcaption>21 mm defocus, 0.6 s pause.</figcaption>
+</figure>
+</div>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>Maps and test samples</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<div class="figs">
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="lab-map-10khz.jpg" alt="Grid of sample photos at 10 kilohertz, power from 10 to 80 percent against speed from 25 to 400 millimeters per second, each outlined by result." loading="lazy"></button>
+  <figcaption>10 kHz, in focus: each square is a test, outlined by result. Red is a cut, yellow a partial cut, green a score.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43 contain" type="button"><img src="lab-map-400khz.jpg" alt="Grid of sample photos at 400 kilohertz, power against speed, each outlined by result." loading="lazy"></button>
+  <figcaption>400 kHz, in focus, the same kind of map.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43" type="button"><img src="lab-defocus-7mm.jpg" alt="Side view of a plastic sheet cut through at 7 millimeters defocus." loading="lazy"></button>
+  <figcaption>7 mm defocus: cut through.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43" type="button"><img src="lab-defocus-14mm.jpg" alt="Side view of a plastic sheet cut through at 14 millimeters defocus." loading="lazy"></button>
+  <figcaption>14 mm defocus: cut through.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43" type="button"><img src="lab-defocus-21mm.jpg" alt="Side view of a plastic sheet scored but not cut at 21 millimeters defocus." loading="lazy"></button>
+  <figcaption>21 mm defocus: scored without cutting.</figcaption>
+</figure>
+<figure>
+  <button class="zoom r43" type="button"><img src="lab-setup.jpg" alt="Photo of the test setup: a plastic sample held in front of a camera on a 3D-printed mount." loading="lazy"></button>
+  <figcaption>The setup: sample, 3D-printed mount, and camera.</figcaption>
+</figure>
+</div>
+  </div>
+</details>
+<details class="sub">
+  <summary><span>What I learned</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>The experiments only made sense because each step came from the one before it. The in-focus maps showed the laser cutting, so I moved to defocus. Defocus showed folds but with a lot of variation, so I added a pause between passes. Changing one setting at a time, writing it all down, and letting the data pick the next experiment is how I'd run any test, whether it's a laser, a 3D print, or a bridge.</p>
+  </div>
+</details>
+    </div>
+  </div>
+</details>
+<details class="acc project" id="website">
+  <summary>
+    <span class="acc-head"><h3 class="acc-name">Pitt NSBE chapter website</h3><span class="acc-line">I designed and built the website and logo for the Pitt chapter of the National Society of Black Engineers.</span></span>
+    <span class="acc-icon" aria-hidden="true"></span>
+    <span class="chips" aria-label="Skills used"><span class="chip">Web design</span><span class="chip">GitHub</span><span class="chip">Logo design</span></span>
+  </summary>
+  <div class="acc-body">
+    <p class="summary">I designed and built the website for the Pitt chapter of the National Society of Black Engineers, along with the chapter logo, and I host it on GitHub. It gives members one place to find events and announcements, and gives companies a page to see sponsorship options.</p>
+    <dl class="titleblock">
+  <div><dt>Live site</dt><dd><a href="https://pittnsbe.org" rel="noopener">pittnsbe.org</a></dd></div>
+  <div><dt>My part</dt><dd>Designed and built the site and its logo</dd></div>
+  <div><dt>Hosting</dt><dd>GitHub</dd></div>
+  <div><dt>Audience</dt><dd>Members, new students, and sponsors</dd></div>
+</dl>
+    <div class="subs">
+<details class="sub" open>
+  <summary><span>What's on it</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<ul>
+  <li>A home page with the chapter mission, a member of the month, announcements, and a calendar of upcoming and past events.</li>
+  <li>About and Membership pages.</li>
+  <li>Four program pages: AEX Chair, Mentor-Mentee, Freshman Reps, and Volunteering and PCI.</li>
+  <li>A sponsorship page for corporate packages.</li>
+  <li>A newsletter section with monthly PDF issues and an archive.</li>
+  <li>A merch page, a contact form, and links to the chapter's social accounts.</li>
+</ul>
+<!-- EDIT: add one or two sentences in your own words about how you built it
+     (for example: plain HTML and CSS, what you taught yourself, what you would improve). -->
+  </div>
+</details>
+<details class="sub">
+  <summary><span>See it live</span><span class="acc-icon" aria-hidden="true"></span></summary>
+  <div class="sub-body">
+<p>The site is public and the content changes each semester, so the best way to see it is to visit.</p>
+<p><a class="btn primary" href="https://pittnsbe.org" rel="noopener">Visit pittnsbe.org</a></p>
+<!-- ADD A SCREENSHOT (optional): save a screenshot of the site in  as pittnsbe-home.jpg,
+     then paste this block here (remove the comment markers around it):
+<figure>
+  <button class="zoom r43" type="button"><img src="pittnsbe-home.jpg" alt="Home page of the Pitt NSBE website." loading="lazy"></button>
+  <figcaption>The home page of pittnsbe.org.</figcaption>
+</figure>
+-->
+  </div>
+</details>
+    </div>
+  </div>
+</details>
+    </div>
+  </div>
+</section>
 
-<script>
-  const html = document.documentElement;
-  const toggle = document.getElementById('modeToggle');
-  const optSheet = document.getElementById('opt-sheet');
-  const optBlueprint = document.getElementById('opt-blueprint');
+<!-- ================================ SKILLS ================================ -->
+<section class="section" id="skills" style="background: var(--paper-2);">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Skills, and where I used them</h2>
+      <p>The short list is below. Open the table to see what I did with each skill and in which project.</p>
+    </div>
+    <ul class="chips big" aria-label="Skills">
+      <li class="chip">CAD (SolidWorks)</li><li class="chip">3D printing</li><li class="chip">Soldering</li><li class="chip">Woodworking and joinery</li>
+      <li class="chip">Laser cutting</li><li class="chip">Stress analysis</li><li class="chip">Fluid mechanics</li><li class="chip">MATLAB</li>
+      <li class="chip">Testing and troubleshooting</li><li class="chip">Research and measurement</li><li class="chip">Project management</li><li class="chip">Teaching and mentoring</li>
+    </ul>
+    <details class="acc plain">
+      <summary>
+        <span class="acc-head"><span class="acc-name">What I did with each skill</span><span class="acc-line">12 skills, with the project where I used each</span></span>
+        <span class="acc-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="acc-body">
+        <table class="skilltable">
+          <caption class="visually-hidden">Skills, what I did with each, and where</caption>
+          <thead><tr><th scope="col">Skill</th><th scope="col">What I did with it</th><th scope="col">Where</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CAD (SolidWorks)</th><td>Modeled rover parts, including the motor flywheel system I redesigned. Our bridge team modeled the bridge geometry in SolidWorks to size the members and plan assembly.</td><td>Both rovers, bridge</td></tr>
+            <tr><th scope="row">3D printing</th><td>Printed and iterated wheels, tires, legs, and flywheels in PLA and flexible TPU, reducing weight each round. Teach others to use the printers at the Makerspace.</td><td>Both rovers, Makerspace</td></tr>
+            <tr><th scope="row">Soldering</th><td>Soldered the rovers' electrical connections. I was the only one on the team who knew how to solder correctly.</td><td>Both rovers</td></tr>
+            <tr><th scope="row">Woodworking and joinery</th><td>Cut rabbet joints (half-lap notches that remove half the thickness of a piece) so bridge members overlap flush and bolt together at the joint.</td><td>Bridge</td></tr>
+            <tr><th scope="row">Laser cutting</th><td>Laser-cut wood parts for the rover's solar panel mount. Teach first-time users at the Makerspace.</td><td>Rover 1, Makerspace</td></tr>
+            <tr><th scope="row">Structural and stress analysis</th><td>Truss forces with the method of joints, normal, shear, and bearing stress, stress concentration, Mohr's circle, safety factors, and static and fatigue failure theories.</td><td>Bridge, pull-up bar</td></tr>
+            <tr><th scope="row">Fluid mechanics</th><td>Simplified the Navier-Stokes equations in cylindrical coordinates, solved for velocity profiles, and computed wall shear stress.</td><td>Fluid flow project</td></tr>
+            <tr><th scope="row">MATLAB</th><td>Solved truss forces, and wrote a script that plots hand-derived solutions against ANSYS simulation results.</td><td>Bridge, fluid flow project</td></tr>
+            <tr><th scope="row">Testing and troubleshooting</th><td>Worked out why the first rover would not move, tested fixes, load-tested the bridge, and read failure results back against predictions.</td><td>Rovers, bridge</td></tr>
+            <tr><th scope="row">Research and measurement</th><td>Compared three laser types for folding plastic, and measured fold quality with a digital microscope at up to 7000x.</td><td>NanoProduct Lab, MEMS FIRE</td></tr>
+            <tr><th scope="row">Project management and documentation</th><td>Kept a Gantt chart schedule, ordered materials, and tracked deadlines. Kept the team design logbook. Wrote technical reports in LaTeX.</td><td>Bridge, rovers</td></tr>
+            <tr><th scope="row">Teaching and mentoring</th><td>Train Makerspace users on safe tool use, mentor first-year engineers, and tutor middle school math.</td><td>Makerspace, Pitt EXCEL, NSBE</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
 
-  function setMode(mode){
-    html.setAttribute('data-mode', mode);
-    optSheet.classList.toggle('active', mode === 'sheet');
-    optBlueprint.classList.toggle('active', mode === 'blueprint');
-  }
-  toggle.addEventListener('click', () => {
-    setMode(html.getAttribute('data-mode') === 'blueprint' ? 'sheet' : 'blueprint');
-  });
-  toggle.addEventListener('keydown', (e) => {
-    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle.click(); }
-  });
-  setMode('sheet');
-  document.body.classList.add('ready');
-</script>
+<!-- ============================ EXPERIENCE AND LEADERSHIP ============================ -->
+<section class="section dark" id="people">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Experience, leadership, and planning</h2>
+      <p>Getting things built takes people who plan, schedule, and talk to each other. This covers event planning, communications, helping decide how a chapter spends its funding, and keeping a 24-person board working together. Click a role to see what I did.</p>
+      <div class="acc-controls">
+        <button type="button" class="btn small on-dark" data-acc-open="#people">Open everything</button>
+        <button type="button" class="btn small ghost on-dark" data-acc-close="#people">Close everything</button>
+      </div>
+    </div>
+    <h3 class="group-title">Current</h3>
+    <div class="acc-list">
+<details class="acc dark" open>
+  <summary>
+    <span class="acc-head"><h4 class="acc-name">Undergraduate Fellow</h4><span class="acc-line">Pitt EXCEL, Swanson School of Engineering</span></span>
+    <span class="acc-when">Aug 2026 to present</span><span class="acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body"><ul>
+          <li>Help plan program events and handle administrative work for a program that supports first-year engineering students.</li>
+          <li>Run the program's social media to promote events and keep students engaged.</li>
+          <li>Mentor first-year students on scheduling and CAD, using my own rover and bridge projects as examples. This is the community and development side of the program.</li>
+  </ul></div>
+</details>
+<details class="acc dark" open>
+  <summary>
+    <span class="acc-head"><h4 class="acc-name">Secretary</h4><span class="acc-line">National Society of Black Engineers, Pitt chapter</span></span>
+    <span class="acc-when">Apr 2026 to present</span><span class="acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body"><ul>
+          <li>Serve on a 24-member executive board. I lead a zone and guide two members on newsletters, posts, and announcements to the general body.</li>
+          <li>Help decide national and regional conference funding.</li>
+          <li>Help resolve miscommunication between board members who have strong, different opinions.</li>
+          <li>Plan chapter events, including the annual SHPE x NSBE cookout, which brings in 60+ people.</li>
+          <li>Tutor about 15 middle school students in math each week.</li>
+          <li>Designed and built the chapter website, pittnsbe.org, and its logo.</li>
+          <li>Before this I was Publications Chair (Apr 2025 to Apr 2026), designing newsletters, flyers, and digital media.</li>
+  </ul></div>
+</details>
+<details class="acc dark">
+  <summary>
+    <span class="acc-head"><h4 class="acc-name">Intern</h4><span class="acc-line">Pitt Makerspace, University of Pittsburgh</span></span>
+    <span class="acc-when">Jan 2025 to present</span><span class="acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body"><ul>
+          <li>Help more than 50 students a week with 3D printers, laser cutters, and CNC routers.</li>
+          <li>Teach first-time users to laser cut and 3D print. These tools are easier than they look, and most people just need someone to walk through the first one with them.</li>
+          <li>Troubleshoot failed prints and cuts, and advise on design for manufacturability.</li>
+          <li>Help write workshop and training materials.</li>
+          <li>Grew attendance from non-engineering students at makerspace events through targeted outreach.</li>
+  </ul></div>
+</details>
+<details class="acc dark">
+  <summary>
+    <span class="acc-head"><h4 class="acc-name">Barista</h4><span class="acc-line">Saxbys, Pittsburgh</span></span>
+    <span class="acc-when">Aug 2025 to present</span><span class="acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body"><ul>
+          <li>Serve guests in a fast-paced café, handling custom orders, questions, and payments accurately during rushes.</li>
+          <li>Resolve order problems quickly and follow opening and closing checklists and food safety standards.</li>
+  </ul></div>
+</details>
+    </div>
+    <h3 class="group-title">Past</h3>
+    <div class="acc-list">
+<details class="acc dark">
+  <summary>
+    <span class="acc-head"><h4 class="acc-name">Social Media Manager</h4><span class="acc-line">Society of Hispanic Professional Engineers, Pitt chapter</span></span>
+    <span class="acc-when">Apr 2025 to Apr 2026</span><span class="acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body"><ul>
+          <li>Helped plan chapter events and volunteered at community events.</li>
+          <li>Built content calendars to grow engagement on chapter social media.</li>
+  </ul></div>
+</details>
+<details class="acc dark">
+  <summary>
+    <span class="acc-head"><h4 class="acc-name">Mentor</h4><span class="acc-line">Summer Engineering Academy, University of Pittsburgh</span></span>
+    <span class="acc-when">Jul to Aug 2025</span><span class="acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body"><ul>
+          <li>Mentored 14 incoming first-year engineering students and tutored calculus, physics, and chemistry before classes began.</li>
+          <li>Organized networking panels that connected students with faculty, upperclassmen, and industry professionals.</li>
+  </ul></div>
+</details>
+<details class="acc dark">
+  <summary>
+    <span class="acc-head"><h4 class="acc-name">Patient Care Coordinator</h4><span class="acc-line">Elliot Physical Therapy, Needham, MA</span></span>
+    <span class="acc-when">Feb to Jun 2024</span><span class="acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body"><ul>
+          <li>Managed daily schedules across several physical therapists and rescheduled cancellations so patients stayed on their plans of care.</li>
+          <li>Worked with the authorization coordinator, clinical manager, and office manager to confirm insurance and meet attendance goals.</li>
+          <li>Collected payments at check-in and reconciled daily balances and deposit logs.</li>
+  </ul></div>
+</details>
+<details class="acc dark">
+  <summary>
+    <span class="acc-head"><h4 class="acc-name">Enchanted Village Guest Services</h4><span class="acc-line">Jordan's Furniture, Avon, MA</span></span>
+    <span class="acc-when">Oct 2021 to Jan 2024</span><span class="acc-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body"><ul>
+          <li>Welcomed and directed hundreds of guests a day, managing crowd flow through a busy holiday attraction.</li>
+          <li>Ran rides and concessions safely, including accurate card and cashless payments, and kept the space clean and ready.</li>
+  </ul></div>
+</details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DESIGN WORK ============================ -->
+<section class="section" id="design">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Design work for student groups</h2>
+      <p>I make flyers, newsletters, and social posts for NSBE and SHPE in Adobe Illustrator and Creative Cloud, and I laid out a magazine spread for a campus magazine.</p>
+    </div>
+    <div class="gallery">
+      <figure>
+        <button class="zoom r45 contain" type="button"><img src="design-cookout-flyer.jpg" alt="Retro flyer for the SHPE and NSBE cookout with a charcoal grill illustration, the date, place, and a $5 early bird price." loading="lazy"></button>
+        <figcaption>Flyer for the SHPE x NSBE cookout.</figcaption>
+      </figure>
+      <figure>
+        <button class="zoom r45 contain" type="button"><img src="design-welcome-back-calendar.jpg" alt="Welcome back calendar for August and September 2025 with NSBE events marked in green." loading="lazy"></button>
+        <figcaption>NSBE welcome-back calendar.</figcaption>
+      </figure>
+      <figure>
+        <button class="zoom contain" type="button"><img src="design-magazine-spread.jpg" alt="Two-page magazine spread in maroon and pink with a large headline and photo collage." loading="lazy"></button>
+        <figcaption>Magazine spread layout. The article is by Sophie Yohannan; I did the design.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ ABOUT ================================ -->
+<section class="section" id="about" style="background: var(--paper-2);">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <!-- EDIT: write this in your own voice -->
+      <p>I learn by building. I model a part, print it, see where it breaks, and change it. I also like making the machines and the process easier for other people, which is why I teach at the Makerspace and mentor first-year engineers.</p>
+      <p>I'm a junior at the University of Pittsburgh in the Swanson School of Engineering, graduating in May 2028. I'm looking for summer internships in hardware, prototyping, and product design engineering.</p>
+      <img class="about-logo" src="logo.png" alt="My logo: the letters K and H in blush pink and tan on olive paper cutouts, above the name Khylee Hollins-Greene." width="432" height="438" loading="lazy">
+    </div>
+    <dl class="skills">
+      <div><dt>Design</dt><dd>SolidWorks (parts, assemblies, drawings); Fusion 360 and Onshape (working familiarity)</dd></div>
+      <div><dt>Build</dt><dd>FDM 3D printing, laser cutting, CNC router, soldering</dd></div>
+      <div><dt>Analyze</dt><dd>MATLAB, ANSYS (post-processing), C, LaTeX</dd></div>
+      <div><dt>Create</dt><dd>Adobe Illustrator and Creative Cloud</dd></div>
+      <div><dt>Work with people</dt><dd>Zoom, Microsoft Teams, Google Workspace, Microsoft Office</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- =============================== CONTACT =============================== -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk about your next prototype.</h2>
+    <p>I'm applying for summer 2027 internships in mechanical design, hardware, and prototyping. The fastest way to reach me is email.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:khh24@pitt.edu">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/khylee-hollins/" rel="noopener">LinkedIn</a>
+      <a class="btn" href="Khylee_Hollins-Greene_Resume.pdf">Download resume (PDF)</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="year">2026</span> Khylee Hollins-Greene</div>
+</footer>
+
+<!-- lightbox for enlarged photos -->
+<dialog id="lightbox" aria-label="Enlarged image">
+  <button type="button" id="lb-close">Close</button>
+  <img id="lb-img" src="" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<script src="main.js"></script>
 </body>
 </html>

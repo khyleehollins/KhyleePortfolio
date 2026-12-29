@@ -1,68 +1,142 @@
-# Portfolio Template (Blueprint Style)
+> **Note about this version:** every file sits in one flat folder (no `css`, `js`, `assets`, `img`, or `video` folders). Wherever the instructions below mention `assets/img/`, `assets/video/`, `css/style.css`, or `js/main.js`, just use the file name on its own, for example `style.css` or `lab-setup.jpg`.
 
-A single-file HTML portfolio styled like an engineering drawing sheet, with a
-"Sheet / Blueprint" toggle that flips the page like a real blueprint negative.
-No build tools, no dependencies to install — just one `index.html` file.
+# Khylee's portfolio website: how to publish and edit it
 
-## 1. Fill in your info
+This is a plain website: one page (`index.html`), one style file, one tiny script, and your images. There is nothing to install and no coding tools required. You can do everything in your web browser.
 
-Open `index.html` in any text editor and replace the placeholder text:
+---
 
-- **Title block** (top): your name, major/minor/certificate, one-sentence bio,
-  and contact info.
-- **Specification** (skills): swap the three category labels and skill lists.
-- **Revision History** (experience): each `<tr>` is one job/role. Add or
-  remove rows as needed — keep the Rev letters in order (A, B, C...).
-- **Project Sheets**: each `.project` block is one project. Swap the SVG
-  line-art (or replace with a real photo — see below), the title, dates, and
-  bullets. The `<li class="todo">` lines are reminders to add real
-  numbers/outcomes — delete them once filled in, or leave them as a personal
-  to-do.
-- **Leadership**: each `.chip` is one org/role.
-- **Footer**: update the name and contact line.
+## Part 1. Put it online with GitHub Pages (about 15 minutes)
 
-### Swapping in a real photo instead of the line-art
+1. **Make a GitHub account** at github.com if you don't have one. Pick a username you'd be happy to have on a resume, because it becomes part of your web address.
+2. **Create a new repository.** Click the **+** in the top right, then **New repository**.
+   - Name it `YOUR-USERNAME.github.io` (replace with your real username, all lowercase). Your site will then live at `https://YOUR-USERNAME.github.io`.
+   - Set it to **Public**.
+   - Check **Add a README file**, then click **Create repository**.
+3. **Upload the files.** In your new repository click **Add file**, then **Upload files**.
+   - Unzip the folder I gave you on your computer first.
+   - Drag the **contents** of the folder into the browser: `index.html`, the `css` folder, the `js` folder, and the `assets` folder. Drag the folders themselves, not a zip file.
+   - Scroll down and click **Commit changes**.
+   - GitHub may ask you to replace the README. That's fine.
+4. **Turn on Pages.** Go to **Settings**, then **Pages** (left sidebar). Under **Build and deployment**, set **Source** to **Deploy from a branch**. Set the branch to **main** and the folder to **/ (root)**, then click **Save**.
+5. **Wait 1 to 3 minutes**, refresh the Pages settings screen, and your link will appear at the top. Open it. That's your site.
 
-Replace the `<svg>...</svg>` block inside `.project-art` with:
+If you named the repository something else, such as `portfolio`, your link will be `https://YOUR-USERNAME.github.io/portfolio/`. That works too. All the file paths in this site are relative, so it doesn't matter.
+
+---
+
+## Part 2. How to edit things
+
+**The basic edit loop on GitHub:**
+1. Open your repository and click the file you want to change (for example `index.html`).
+2. Click the **pencil icon** (Edit this file).
+3. Make your change, then click **Commit changes** and **Commit changes** again.
+4. Wait about a minute and refresh your website.
+
+**Preview before you publish (optional but recommended):** on your computer, double-click `index.html` and it opens in your browser. Edit the files with any text editor (VS Code is free and good), save, and refresh the browser tab.
+
+### Change text
+Open `index.html` and use your browser's find (Ctrl+F or Cmd+F) to search for the words you want to change. Change only the words between the `>` and `<` symbols. Lines that start with `<!-- EDIT` are comments that point to the most common things to change.
+
+### Swap the logo
+Your logo is already in. The files are in the `assets` folder:
+- `logo-mark.png`: the small KH mark in the top-left of the header
+- `favicon.png`: the tiny icon in the browser tab
+- `logo.png`: the full logo with your name, shown in the About section
+
+To change the logo later, replace those files with new ones that have **the same names**. Keep `logo-mark.png` wide and short (about 2:1) so it fits the header, and keep `favicon.png` square.
+
+### Change the colors
+Open `css/style.css`. At the very top is a block called `:root`. Change the hex codes (the `#` followed by six characters). The colors now come from your logo: lavender, olive, blush pink, plus maroon for links and small accents.
+
+| Name | What it controls |
+|---|---|
+| `--accent` | blush pink: the contact band, chart bars, bullets, callout bars |
+| `--accent-text` | maroon: links, small headings, button hover (must stay dark enough to read on the light background) |
+| `--lavender` | the block behind the photo at the top of the page |
+| `--paper` | the page background (your logo's blue, `#B4B7D3`) |
+| `--paper-2` | the lighter blue bands (Skills and About) |
+| `--card` | the pale panels and cards |
+| `--ink` | main text and thin lines |
+| `--dark`, `--dark-text`, `--dark-accent` | the olive Leadership and planning section |
+
+**Want a green page instead?** Change `--paper` to a soft sage such as `#BFCDB4`, `--paper-2` to `#D5DFCB`, and `--card` to `#F0F4EB`. Save, then look at the page to check the text still reads clearly.
+
+Want more maroon? Set `--accent-text` to a brighter maroon such as `#8C1D40`, or set `--accent` to a maroon and the contact band becomes maroon (change `.contact { color: ... }` to white if you do). To check readability, search "WebAIM contrast checker" and test your text color against its background. Aim for a ratio of 4.5 or higher.
+
+### Change the fonts
+In `css/style.css`, change `--font-head` and `--font-body`. In `index.html`, near the top, the Google Fonts `<link>` line loads the fonts. If you pick new ones, get the new link from fonts.google.com.
+
+### Replace or add a photo
+1. Resize the photo to about 1400 pixels wide and under 500 KB. Free tool: squoosh.app.
+2. Put it in `assets/img/`. **File names are case-sensitive on GitHub**, so `Rover.JPG` and `rover.jpg` are different files. Use lowercase and dashes.
+3. In `index.html`, find an existing `<figure>` block and copy it. Change three things: the `src` file name, the `alt` text (describe what's in the photo for people who can't see it), and the caption inside `<figcaption>`.
+
+Example:
 ```html
-<img src="images/your-photo.jpg" alt="Description of your project" style="width:100%; height:auto;">
+<figure>
+  <button class="zoom r43" type="button"><img src="assets/img/my-new-photo.jpg" alt="Describe the photo here." loading="lazy"></button>
+  <figcaption>Your caption here.</figcaption>
+</figure>
 ```
-Put your image files in an `images/` folder next to `index.html`.
+The class after `zoom` sets the shape: `r43` is 4:3 landscape, `r32` is 3:2, `r11` is square, `r34` is tall, `r21` is wide. Add `contain` (like `zoom r43 contain`) to show the whole image without cropping.
 
-## 2. Put it on GitHub Pages (free hosting)
+### Add the microscope photos to your research section
+In `index.html`, search for `ADD: microscope photos`. Just below it is a ready-made block inside a comment (between `<!--` and `-->`). Put your photos in `assets/img/`, copy the block outside the comment, fix the file names, alt text, and captions, and delete the comment markers. The section looks complete without photos, so nothing shows until you add them.
 
-1. Create a GitHub account if you don't have one: https://github.com/join
-2. Create a new repository:
-   - Click the **+** in the top right → **New repository**.
-   - Name it `your-username.github.io` (replace `your-username` with your
-     actual GitHub username, exactly — this exact name is what makes GitHub
-     serve it as a website).
-   - Set it to **Public**. Leave "Add a README" unchecked.
-   - Click **Create repository**.
-3. Upload your file:
-   - On the new repo page, click **Add file → Upload files**.
-   - Drag in your `index.html` (and an `images/` folder if you have one).
-   - Scroll down, click **Commit changes**.
-4. Turn on Pages:
-   - Go to the repo's **Settings** tab → **Pages** (left sidebar).
-   - Under "Build and deployment," Source should be **Deploy from a branch**.
-   - Branch: `main`, folder: `/ (root)`. Click **Save**.
-5. Wait 1–2 minutes, then visit `https://your-username.github.io`. That's
-   your live site.
+### Add or replace a video
+Videos are short MP4 files in `assets/video/`, each with a matching poster picture (a `.jpg` with the same name) that shows before it plays. Find a `<figure class="vid">` block in `index.html`, copy it, and change the two file names. For fast loading, keep clips under about 20 seconds and 3 MB each. A free way to shrink one is HandBrake (use the "Fast 720p30" preset). GitHub's upload page accepts files up to 25 MB.
 
-Any time you want to update the site, go back to the repo, click on
-`index.html`, click the pencil (edit) icon, make your changes, and commit —
-the live site updates automatically within a minute or two.
+### Add a screenshot of pittnsbe.org
+Take a screenshot of the site's home page, save it as `assets/img/pittnsbe-home.jpg` (about 1400 pixels wide), then in `index.html` search for `ADD A SCREENSHOT`. Move the `<figure>` block out of the comment by deleting the `<!--` and `-->` lines around it. Also, in the same section there is an `EDIT` comment: add a sentence or two about how you built the site.
 
-## 3. For two people sharing this template
+### How the dropdowns work
+The Projects and Experience sections use dropdowns (HTML `<details>` and `<summary>` tags). A dropdown is open when its opening tag says `<details ... open>` and closed when it doesn't. To change which ones start open, add or remove the word `open`.
 
-Each person should make their **own** repository named `their-username.github.io`
-(GitHub Pages requires the repo name to match the account name for a personal
-site, so this can't be shared between two accounts). The easiest path:
+### Add a new project
+Each project is one big block that starts with `<details class="acc project" id="...">` and ends with `</details>`, inside the Projects section. Copy a whole block, paste it after the last project, and change:
+- `id="..."` to a short unique name (lowercase, no spaces)
+- the title, the one-line description, and the skill chips at the top
+- the summary sentence and the title block (the small table)
+- each inner dropdown (`<details class="sub">`): rename it, rewrite its text, or delete the ones you don't need
 
-1. Person A creates their repo and site by following the steps above.
-2. Person B downloads the same `index.html` template (starting from this
-   original file, not Person A's filled-in version) and repeats the steps in
-   their own new repo.
+### Add a job or activity to Experience
+In the Experience section, copy one `<details class="acc dark"> ... </details>` block. Paste it under "Current" or "Past", and edit the role, organization, dates, and bullets.
 
-That's it — no shared repo needed, and no risk of overwriting each other's edits.
+### Update your resume
+Replace `assets/Khylee_Hollins-Greene_Resume.pdf` with the new file, using the exact same name. The Download buttons will pick it up.
+
+---
+
+## Part 3. Check these before you share the link
+
+- **Flywheel images:** the two CAD images in the "flywheel I redesigned" box come from your first logbook. Make sure they show your revised flywheel, and move the story to the right project if it belongs on the second rover.
+- **Research end date:** it says "May 2026 to Nov 2026." Change it to "to present" if you're still doing the research.
+- **Teammates:** the rover photos, sketches, and circuit diagram include teammates' work and handwriting. Tell your team you're using them, and remove any you or they aren't comfortable sharing.
+- **Magazine spread:** the credit line names the article's author. Keep it, or ask the author if you'd rather show only the layout.
+- **Your contact info is public.** I left your phone number off on purpose. Only add it if you want strangers to have it. Your Pitt email may stop working after you graduate, so switch to a personal one before then (search `khh24@pitt.edu` to find every spot).
+- **Photos of people:** don't post photos of other students without their OK.
+- **The pittnsbe.org section:** I described the site from what is on it today (pages, calendar, newsletter, sponsorship, merch). Check that "Designed and built the site and its logo" is how you want to say it, and tell me if you built it with a team or someone else did parts. Ask your chapter's officers if they're comfortable with it being featured.
+- **Facts:** every number on the site (459.8 lbf, 22 of 54, 24 board members, 60+ cookout, about 15 students tutored, 50+ students a week) came from your documents or from you. Re-read each one once and fix anything that has changed.
+
+---
+
+## Troubleshooting
+
+- **The site shows a 404:** wait a few minutes after turning on Pages, and make sure `index.html` is at the top level of the repository, not inside another folder.
+- **Pictures are missing:** the file name in `index.html` doesn't match the file in `assets/img/`. Check spelling and capital letters.
+- **Changes don't show up:** hard refresh (Ctrl+Shift+R or Cmd+Shift+R), and wait a minute after committing.
+- **Layout looks broken:** you may have deleted a `<` or `>` while editing. Undo your last change, or in GitHub open the file's **History** and restore the previous version.
+
+## What's in the folder
+
+```
+index.html            the whole page
+css/style.css         colors, fonts, layout (edit the :root block at the top)
+js/main.js            footer year and the click-to-enlarge photo viewer
+assets/logo*.png      your logo (mark, full logo, and browser icon)
+assets/img/           all photos
+assets/*.pdf          your resume
+```
+
+The fonts load from Google Fonts, so the site needs an internet connection to show its intended typefaces. Offline, your browser uses a fallback font and everything still works.
