@@ -432,3 +432,6 @@ nav a { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; l
 
 /* headline: each short phrase sits on its own line */
 h1 .line { display: block; }
+
+/* hero portrait: keep the face in frame */
+.hero-figure img { object-position: 50% 30%; }
