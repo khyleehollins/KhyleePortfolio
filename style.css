@@ -428,3 +428,7 @@ h4 { font-weight: 700; }
 /* top navigation bar: bold Times New Roman, same as the headings */
 nav a { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.01em; }
 .brand { font-weight: 700; }
+
+
+/* headline: each short phrase sits on its own line */
+h1 .line { display: block; }
