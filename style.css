@@ -423,3 +423,8 @@ h4 { font-weight: 700; }
 .figs.film { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; margin-top: 8px; }
 @media (max-width: 760px) { .figs.film { grid-template-columns: 1fr 1fr; } .figs.film figure:first-child { grid-column: 1 / -1; max-width: 360px; } }
 @media (max-width: 480px) { .figs.film { grid-template-columns: 1fr; } }
+
+
+/* top navigation bar: bold Times New Roman, same as the headings */
+nav a { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.01em; }
+.brand { font-weight: 700; }
